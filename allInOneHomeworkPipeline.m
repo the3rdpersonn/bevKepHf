@@ -18,17 +18,16 @@ function results = allInOneHomeworkPipeline()
 %% ===================== MODOSITANDO BEALLITASOK ==========================
 % These are the main paths your classmate must change.
 
-% MODOSITANDO: project root. Usually this auto-detects the parent folder of
-% the "matlab" folder. If the script is elsewhere, replace this with an
-% absolute path, e.g. "D:\uni\s8\kepfeldolgozas\HF".
-projectRoot = fileparts(fileparts(mfilename("fullpath")));
+% MODOSITANDO: project root. This version expects the exported dataset
+% folders to be next to this script.
+projectRoot = fileparts(mfilename("fullpath"));
 
 % MODOSITANDO: CVAT YOLO export folders.
 % Segmentation export must contain "images" and "labels" subfolders.
-segmentationDatasetRoot = fullfile(projectRoot, "cvat_exports", "1157 dataset");
+segmentationDatasetRoot = fullfile(projectRoot, "1157 dataset");
 
 % Pose export must contain "images" and "labels" subfolders.
-poseDatasetRoot = fullfile(projectRoot, "cvat_exports", "1257 dataset");
+poseDatasetRoot = fullfile(projectRoot, "1257 dataset");
 
 % MODOSITANDO: output folder. Models, figures, splits, and pose crops are
 % saved here. Change this if you do not want to overwrite old outputs.
@@ -291,8 +290,7 @@ function data = readPoseSample(imageFile, subset)
 idx = find(subset.imageFilename == string(imageFile), 1);
 image = imread(imageFile);
 points = single(subset.keypoints{idx});
-visibility = single(subset.visibility{idx} == 2);
-keypoints = table({[points visibility]}, VariableNames="keypoints");
+keypoints = table({points}, VariableNames="keypoints");
 bbox = round(subset.bbox(idx, :));
 data = {image, keypoints, bbox, categorical("pig")};
 end
